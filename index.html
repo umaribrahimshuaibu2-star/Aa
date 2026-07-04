@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8">
+<title>TTT Hacker System</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: monospace;
+    background: black;
+    color: #00ff00;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.box {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    background: rgba(0,0,0,0.7);
+    padding: 25px;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    width: 300px;
+}
+
+button {
+    margin: 8px;
+    padding: 10px;
+    background: black;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00ff00;
+    color: black;
+}
+
+#photo {
+    display: none;
+    margin-top: 10px;
+    width: 120px;
+    border: 2px solid #00ff00;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="box">
+    <h2>TTT SYSTEM</h2>
+    <p>Hacker Mode Activated...</p>
+
+    <button onclick="showPhoto()">Show Photo</button>
+    <button onclick="changeColor()">Change Color</button>
+
+    <br>
+
+    <img id="photo" src="https://i.imgur.com/3ZQ3Z9b.png">
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%^&*";
+letters = letters.split("");
+
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for (let i = 0; i < columns; i++) drops[i] = 1;
+
+function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#00ff00";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+        if (drops[i]*fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 35);
+
+function showPhoto() {
+    document.getElementById("photo").style.display = "block";
+}
+
+function changeColor() {
+    const colors = ["#00ff00","#ff0000","#00ffff","#ff00ff","#ffff00"];
+    document.body.style.color = colors[Math.floor(Math.random()*colors.length)];
+}
+</script>
+
+</body>
+</html>
